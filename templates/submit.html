@@ -1,0 +1,212 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Blood Donor Search</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family:Arial, sans-serif;
+}
+
+/* BACKGROUND */
+body{
+    min-height:100vh;
+    background:linear-gradient(135deg,#36d1dc,#5b86e5);
+}
+
+/* HEADER */
+.home{
+    text-align:center;
+    padding:20px;
+}
+
+.home a{
+    text-decoration:none;
+    font-size:28px;
+    color:white;
+    font-weight:bold;
+    transition:0.3s;
+}
+
+.home a:hover{
+    color:#ffd700;
+}
+
+/* CENTER BOX */
+.container{
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    padding:20px;
+}
+
+/* CARD */
+.card{
+    width:90%;
+    max-width:900px;
+    background:white;
+    padding:25px;
+    border-radius:15px;
+    box-shadow:0 15px 35px rgba(0,0,0,0.3);
+    animation:fadeIn 0.6s ease;
+}
+
+/* ANIMATION */
+@keyframes fadeIn{
+    from{opacity:0; transform:translateY(20px);}
+    to{opacity:1; transform:translateY(0);}
+}
+
+/* LABEL */
+label{
+    font-size:16px;
+    font-weight:bold;
+}
+
+/* SELECT */
+select{
+    width:100%;
+    padding:10px;
+    margin-top:10px;
+    border-radius:8px;
+    border:2px solid #ccc;
+    transition:0.3s;
+}
+
+/* REAL-TIME EFFECT */
+select:focus{
+    border-color:#5b86e5;
+    box-shadow:0 0 8px rgba(91,134,229,0.6);
+    transform:scale(1.02);
+    outline:none;
+}
+
+/* BUTTON */
+input[type="submit"]{
+    width:100%;
+    padding:12px;
+    margin-top:15px;
+    border:none;
+    border-radius:8px;
+    background:linear-gradient(to right,#36d1dc,#5b86e5);
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+    transition:0.3s;
+}
+
+input[type="submit"]:hover{
+    transform:scale(1.05);
+    box-shadow:0 10px 20px rgba(0,0,0,0.3);
+}
+
+/* TABLE */
+table{
+    width:100%;
+    margin-top:25px;
+    border-collapse:collapse;
+    border-radius:10px;
+    overflow:hidden;
+}
+
+/* HEADER */
+th{
+    background:linear-gradient(to right,#36d1dc,#5b86e5);
+    color:white;
+    padding:12px;
+}
+
+/* ROWS */
+td{
+    padding:12px;
+    text-align:center;
+    transition:0.3s;
+}
+
+/* STRIPES */
+tr:nth-child(even){
+    background:#f4f6f9;
+}
+
+/* HOVER EFFECT */
+tr:hover{
+    background:#dfe9ff;
+    transform:scale(1.01);
+}
+
+/* EMPTY MESSAGE */
+.empty{
+    text-align:center;
+    padding:15px;
+    color:#888;
+}
+</style>
+</head>
+
+<body>
+
+<form action="{% url 'submit' %}" method="post">
+{% csrf_token %}
+
+<div class="home">
+    <a href="{% url 'bloodapp' %}">Home</a>
+</div>
+
+<div class="container">
+<div class="card">
+
+<label>Blood Group:</label>
+
+<select name="bgroup" required>
+    <option value="" disabled selected>-- Select Blood Group --</option>
+    <option>A Positive</option>
+    <option>A Negative</option>
+    <option>O Positive</option>
+    <option>B Positive</option>
+    <option>B Negative</option>
+</select>
+
+<input type="submit" value="Search Donors">
+
+<table>
+
+<thead>
+<tr>
+    <th>Donor Name</th>
+    <th>Gender</th>
+    <th>Age</th>
+    <th>Phone No</th>
+</tr>
+</thead>
+
+<tbody>
+{% if res %}
+    {% for i in res %}
+    <tr>
+        <td>{{ i.dname }}</td>
+        <td>{{ i.gender }}</td>
+        <td>{{ i.age }}</td>
+        <td>{{ i.phone }}</td>
+    </tr>
+    {% endfor %}
+{% else %}
+<tr>
+    <td colspan="4" class="empty">No donors found</td>
+</tr>
+{% endif %}
+</tbody>
+
+</table>
+
+</div>
+</div>
+
+</form>
+
+</body>
+</html>

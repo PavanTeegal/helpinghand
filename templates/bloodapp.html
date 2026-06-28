@@ -1,0 +1,180 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Helping Hands</title>
+
+    <link rel="stylesheet"
+          href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: Arial, sans-serif;
+        }
+
+        body {
+            background: #ffdab9;
+        }
+
+        /* HEADER */
+        .header {
+            background: green;
+            padding: 15px;
+            text-align: center;
+            color: white;
+        }
+
+        .nav {
+            background: red;
+            text-align: center;
+            padding: 12px;
+        }
+
+        .nav a {
+            color: white;
+            text-decoration: none;
+            margin: 0 15px;
+            font-weight: bold;
+        }
+
+        /* LAYOUT */
+        .container {
+            display: flex;
+            margin-top: 20px;
+        }
+
+        /* SIDEBAR (mobile + email style) */
+        .sidebar {
+            width: 25%;
+            background: white;
+            padding: 20px;
+            margin-left: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+
+        .sidebar h3 {
+            margin-bottom: 10px;
+            color: green;
+        }
+
+        .info {
+            margin: 10px 0;
+            font-size: 14px;
+        }
+
+        .info i {
+            color: red;
+            margin-right: 8px;
+        }
+
+        /* MAIN CONTENT */
+        .main {
+            width: 70%;
+            text-align: center;
+        }
+
+        marquee img {
+            height: 200px;
+            width: 250px;
+            border-radius: 10px;
+            margin-top:200px;
+            box-shadow: 0 5px 10px gray;
+        }
+
+        /* FOOTER */
+        footer {
+            background: gray;
+            color: white;
+            text-align: center;
+            padding: 10px;
+            margin-top:215px;
+        }
+
+        /* RESPONSIVE */
+        @media (max-width: 768px) {
+            .container {
+                flex-direction: column;
+                align-items: center;
+            }
+
+            .sidebar, .main {
+                width: 90%;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+<form>
+
+    <!-- HEADER -->
+    <div class="header">
+        <img src="/static/python/pimg4.jpeg" height="50" width="50">
+        <h2>Helping Hands</h2>
+    </div>
+
+    <!-- NAVIGATION -->
+    <div class="nav">
+        <a href="{% url 'bloodapp' %}">Home</a>
+        <a href="{% url 'bloodoner' %}">Register</a>
+        <a href="{% url 'donupdate' %}">Login</a>
+        <a href="{% url 'submit' %}">Search</a>
+    </div>
+
+    <!-- MAIN + SIDEBAR -->
+    <div class="container">
+
+        <!-- MAIN IMAGES -->
+        <div class="main">
+            <marquee scrollamount="10">
+                <img src="/static/python/pimg1.jpeg">
+                <img src="/static/python/pimg3.jpeg">
+                <img src="/static/python/pimg2.jpeg">
+            </marquee>
+        </div>
+
+        <!-- SIDEBAR (Mobile + Email) -->
+        <div class="sidebar">
+
+            <h3>Contact Info</h3>
+
+            <div class="info">
+                <i class="fa-solid fa-phone"></i> +91 8309396628
+            </div>
+
+            <div class="info">
+                <i class="fa-solid fa-envelope"></i> helpinghands@gmail.com
+            </div>
+
+            <div class="info">
+                <i class="fa-solid fa-location-dot"></i> Telangana(HYD), India
+            </div>
+
+            <hr style="margin:10px 0;">
+
+            <h3>Quick Help</h3>
+            <div class="info">📱 Mobile Support Available 24/7</div>
+            <div class="info">💉 Blood Donation Help Center</div>
+             <img src="/static/python/pimg4.jpeg" height="150" width="200">
+
+        </div>
+
+    </div>
+
+    <!-- FOOTER -->
+    <footer>
+        <h4>
+            Copyright @ Pavan Teegala
+            <i class="fa-brands fa-square-twitter"></i>
+        </h4>
+    </footer>
+
+</form>
+</body>
+</html>

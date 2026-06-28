@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<form>
+  <table action="{% url 'donupdate' %}" width="10%" cellspacing="0">
+      <h3>hi{{ res.dname}}</h3>
+    <tr>
+        <td>DonerId:</td>
+        <td><input type="number" name="did"></td>
+        </tr>
+
+      <tr>
+          <td><input type="submit" ></td>
+      </tr>
+
+
+      <tr>
+      <td><input type="submit" value="update page" ></td>
+
+  </table>
+</form>
+</body>
+</html>
